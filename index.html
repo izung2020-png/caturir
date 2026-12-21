@@ -112,7 +112,7 @@
     document.getElementById('new').addEventListener('click',()=>{game.reset();selected=null;legal=[];lastMove=null;render()});
     document.getElementById('undo').addEventListener('click',()=>{const m=game.undo();if(m){lastMove=null;selected=null;legal=[];render()}});
     document.getElementById('flip').addEventListener('click',()=>{flipped=!flipped;render()});
-    document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(game.pgn());messageEl.textContent='PGN berhasil disalin.'}catch{messageEl.textContent='Clipboard tidak tersedia di browser ini.'}});
+    document.getElementById('copy').addEventListener('click',async()=>{const pgn=game.pgn();try{if(window.CaturirAndroid?.copyText){window.CaturirAndroid.copyText(pgn);messageEl.textContent='PGN berhasil disalin.';}else{await navigator.clipboard.writeText(pgn);messageEl.textContent='PGN berhasil disalin.';}}catch{messageEl.textContent='Clipboard tidak tersedia di perangkat ini.'}});
     render();
   </script>
 </body>
