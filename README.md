@@ -1,59 +1,56 @@
 # Caturir ♟
 
-Caturir adalah game catur dua pemain yang dapat dijalankan di browser dan sebagai aplikasi desktop Windows.
+Caturir adalah game catur dua pemain yang dapat dimainkan di browser dan sebagai aplikasi Android.
+
+## Fitur permainan
+
+- Aturan catur standar dan validasi langkah legal melalui chess.js
+- Rokade, en passant, promosi pion, skak, dan skakmat
+- Urungkan langkah dan mulai permainan baru
+- Balik papan
+- Riwayat langkah dan salin PGN
+- Tampilan responsif untuk layar HP
 
 ## Menjalankan versi web
-
-Project menggunakan Vite dan library [chess.js](https://github.com/jhlywa/chess.js).
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build versi web
+## Membuat APK Android secara lokal
 
-```bash
-npm run build
-```
-
-Hasil build web berada di folder `dist/`.
-
-## Menjalankan sebagai aplikasi desktop
-
-Aplikasi desktop menggunakan Electron.
+Persyaratan: Node.js 22, JDK 17, Android SDK, dan Gradle 8.9.
 
 ```bash
 npm install
-npm run dist:win
+npm run build:android
+gradle -p android assembleDebug
 ```
 
-Installer Windows akan dibuat di folder `release/`.
+APK debug berada di:
 
-## Build otomatis melalui GitHub Actions
+`android/app/build/outputs/apk/debug/app-debug.apk`
 
-Workflow **Build Caturir for Windows** berjalan otomatis ketika file aplikasi yang relevan diubah dan di-push ke branch `main`.
+## Build otomatis dengan GitHub Actions
 
-Untuk menjalankan build secara manual:
-1. Buka tab **Actions** di repositori GitHub.
-2. Pilih **Build Caturir for Windows**.
+Setiap push ke branch `main` yang mengubah file game, konfigurasi, atau folder Android akan menjalankan workflow **Build Caturir Android APK**.
+
+Untuk menjalankan secara manual:
+1. Buka tab **Actions** pada repositori.
+2. Pilih **Build Caturir Android APK**.
 3. Klik **Run workflow**.
-4. Tunggu sampai proses build selesai.
-5. Buka hasil workflow dan unduh artifact **Caturir-Windows-Installer**.
+4. Tunggu sampai status build menjadi hijau.
+5. Buka hasil run dan unduh artifact **Caturir-Android-APK**.
+6. Ekstrak ZIP, lalu pasang file `app-debug.apk` di perangkat Android.
 
-Artifact berisi installer Windows `.exe` dan tersedia selama 30 hari.
-
-## Fitur game
-
-- Aturan catur standar dan validasi langkah legal
-- Rokade, en passant, promosi pion, skak, dan skakmat
-- Urungkan langkah, balik papan, dan salin PGN
-- Tampilan responsif
+Artifact APK tersedia selama 30 hari. APK debug cocok untuk pengujian dan pemasangan pribadi; distribusi resmi ke Play Store memerlukan APK/AAB release yang ditandatangani dengan kunci rilis.
 
 ## Teknologi
 
 - HTML, CSS, JavaScript
 - chess.js
 - Vite
-- Electron
+- Android WebView dan AndroidX WebKit
+- Gradle
 - GitHub Actions
