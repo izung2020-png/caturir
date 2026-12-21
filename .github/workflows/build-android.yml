@@ -12,6 +12,10 @@ on:
       - 'android/**'
       - '.github/workflows/build-android.yml'
 
+concurrency:
+  group: caturir-android-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
