@@ -2,15 +2,6 @@ name: Build Caturir for Windows
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'index.html'
-      - 'electron/**'
-      - 'package.json'
-      - 'vite.config.js'
-      - '.github/workflows/build-windows.yml'
 
 permissions:
   contents: read
@@ -21,18 +12,17 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install
-
       - name: Build Windows installer
-        run: npm run dist:win
-
+        run: |
+          npm install --no-save electron@34.5.8 electron-builder@26.0.12
+          npm run build
+          npx electron-builder --win nsis --x64
       - name: Upload EXE installer
         uses: actions/upload-artifact@v4
         with:
